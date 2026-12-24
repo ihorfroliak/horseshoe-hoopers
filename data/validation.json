@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-23T21:21:21.825Z",
+  "checks": 3175,
+  "errors": [],
+  "discrepancies": [
+    {
+      "type": "score-sources",
+      "season": 6,
+      "game": "fa68fa0b-2944-4190-92a7-2a96b206117e",
+      "msg": "S6 2023-04-02 vs Majestic Courtiers: schedule says 98:90, team log says 98:107"
+    },
+    {
+      "type": "opp-player-points",
+      "season": 6,
+      "game": "fa68fa0b-2944-4190-92a7-2a96b206117e",
+      "msg": "S6 2023-04-02 vs Majestic Courtiers: opponents' player points 107, their score 90"
+    },
+    {
+      "type": "opp-box",
+      "season": 6,
+      "game": "fa68fa0b-2944-4190-92a7-2a96b206117e",
+      "msg": "S6 2023-04-02 vs Majestic Courtiers: opponent box 107, score 90"
+    },
+    {
+      "type": "record",
+      "season": 6,
+      "msg": "S6: results give 8-4, team page 7-5"
+    },
+    {
+      "type": "shots",
+      "season": 7,
+      "msg": "S7: shot map 282/827, box scores 285/834"
+    },
+    {
+      "type": "shots",
+      "season": 8,
+      "msg": "S8: shot map 395/1055, box scores 395/1056"
+    },
+    {
+      "type": "shots",
+      "season": 11,
+      "msg": "S11: shot map 348/990, box scores 348/992"
+    },
+    {
+      "type": "shots",
+      "season": 12,
+      "msg": "S12: shot map 270/861, box scores 250/805"
+    }
+  ]
+}

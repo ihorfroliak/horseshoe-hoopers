@@ -1,0 +1,14 @@
+name: Контакти команди
+description: Показуються на сторінці «Про нас»
+labels: [contacts]
+body:
+  - type: markdown
+    attributes: { value: "Ці контакти побачать усі відвідувачі сайту. Заповніть лише потрібні." }
+  - type: input
+    attributes: { label: Пошта }
+  - type: input
+    attributes: { label: Instagram, placeholder: "@назва або посилання" }
+  - type: input
+    attributes: { label: Facebook }
+  - type: input
+    attributes: { label: Telegram }

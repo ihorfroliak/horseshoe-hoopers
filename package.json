@@ -1,0 +1,22 @@
+{
+  "name": "horseshoe-hoopers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static site for Horseshoe Hoopers, an amateur basketball team in Krakow (Liga MBA)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "update:full": "node scripts/update.mjs --full",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-site.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1"
+  }
+}

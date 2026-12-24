@@ -1,0 +1,1 @@
+{"source":"https://liga-mba.hoopengine.pl/api/v1/seasons/4cf16bf3-fc52-3cd6-a6b6-ed52d069e58f/schedule?limit=500&teamId=6d0dacf0-65f4-4fd2-ba09-3507df071e15","retrievedAt":"2026-12-23T21:00:48.266Z","status":200,"body":{"seasonId":"4cf16bf3-fc52-3cd6-a6b6-ed52d069e58f","games":[],"page":1,"limit":500,"total":0}}

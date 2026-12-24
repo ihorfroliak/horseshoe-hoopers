@@ -1,0 +1,10 @@
+name: Новина
+description: З'явиться на сайті за кілька хвилин
+labels: [news]
+body:
+  - type: input
+    attributes: { label: Заголовок }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Текст, description: "Можна додати до 6 фото. Усе, що тут, буде публічним." }
+    validations: { required: true }

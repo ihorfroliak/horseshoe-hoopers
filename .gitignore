@@ -1,0 +1,6 @@
+node_modules/
+site/
+site.tmp/
+data/.staging/
+data/.update.lock
+data/.changed

@@ -1,0 +1,54 @@
+name: site
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  issues: { types: [opened, edited, closed, reopened, deleted] }
+  schedule:
+    - cron: '17 5,17 * * 1-5'       # weekdays, twice a day
+    - cron: '17 5,8-22 * * 0,6'     # game days (Saturday and Sunday), every hour
+permissions: { contents: write, pages: write, id-token: write, issues: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  site:
+    # Issues count only when written by the owner or an invited collaborator.
+    if: github.event_name != 'issues' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    env:
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Make sure the form labels exist
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: for l in news event contacts; do gh label create "$l" --force --color 6d22be; done
+      - name: Read what the team wrote
+        run: npm install --no-save --no-audit --no-fund sharp@0.34 && node scripts/content.mjs
+      - name: Pull data from the league
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run update
+      - name: Build and check
+        run: npm run build && npm run check
+      - name: Save data and content
+        run: |
+          # Keep the repository quiet: league data is saved when it changed, and once a week as a sign of life.
+          if [ "$(cat data/.changed 2>/dev/null)" != yes ] && [ "$(date +%u)" != 1 ]; then git checkout -- data; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data content
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update site data'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Answer the author
+        if: success() && github.event_name == 'issues' && github.event.action != 'deleted'
+        env: { NUMBER: '${{ github.event.issue.number }}' }
+        run: test -s "$RUNNER_TEMP/reply.md" && gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md" || true
