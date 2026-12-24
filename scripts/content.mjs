@@ -9,7 +9,7 @@ const POSTS = path.join(ROOT, 'content/posts.json');
 const CONTACTS = path.join(ROOT, 'content/contacts.json');
 const PHOTOS = path.join(ROOT, 'content/photos');
 const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
-const LABELS = { title: 'Заголовок', text: 'Текст', date: 'Дата', time: 'Час', place: 'Місце', email: 'Пошта', instagram: 'Instagram', facebook: 'Facebook', telegram: 'Telegram' };
+const LABELS = { text: 'Текст', date: 'Дата', time: 'Час', place: 'Місце', email: 'Пошта', instagram: 'Instagram', facebook: 'Facebook', telegram: 'Telegram' };
 const HOSTS = { instagram: ['instagram.com'], facebook: ['facebook.com', 'fb.com'], telegram: ['t.me', 'telegram.me'] };
 
 export class ContentError extends Error {}
@@ -82,9 +82,10 @@ export async function sync(issues, { old = [], loadPhotos = photos } = {}) {
     try {
       const f = parseForm(issue.body);
       if (kind === 'contacts') { contacts = contactsFrom(f); continue; }
-      need(f.title, 'Додайте заголовок.');
+      const title = String(issue.title ?? '').trim();
+      need(title, 'Додайте заголовок.');
       const hash = createHash('sha256').update(issue.body).digest('hex').slice(0, 16);
-      const post = { id, kind, hash, title: f.title.slice(0, 140), date: issue.created_at };
+      const post = { id, kind, hash, title: title.slice(0, 140), date: issue.created_at };
       if (kind === 'event') { post.start = warsaw(f.date ?? '', f.time ?? ''); post.place = f.place ?? ''; }
       const same = old.find((p) => p.id === id && p.hash === hash);
       post.photos = same ? same.photos : await loadPhotos(f.text ?? '', id);

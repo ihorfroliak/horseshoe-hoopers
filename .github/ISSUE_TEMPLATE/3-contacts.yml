@@ -1,5 +1,6 @@
 name: Контакти команди
 description: Показуються на сторінці «Про нас»
+title: Контакти команди
 labels: [contacts]
 body:
   - type: markdown
